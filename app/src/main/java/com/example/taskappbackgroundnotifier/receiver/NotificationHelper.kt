@@ -43,6 +43,8 @@ class NotificationHelper(private val context: Context) {
 
 
     fun showHello(count: Int) {
-        manager.notify(2, build("hello", "Hello!", "This is background notification #$count"))
+        // Use a unique notification ID for each message so they don't overwrite each other.
+        // We add 1000 to the count to ensure it doesn't conflict with the foreground service ID (1).
+        manager.notify(count + 1000, build("hello", "Hello!", "This is background notification #$count"))
     }
 }

@@ -7,6 +7,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.*
 import com.example.taskappbackgroundnotifier.data.NotifierPrefs
 import com.example.taskappbackgroundnotifier.receiver.NotifierService
@@ -46,6 +47,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onResume() {
         super.onResume()
         isRunning = NotifierPrefs(this).isRunning
