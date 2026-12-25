@@ -3,6 +3,7 @@ package com.example.taskappbackgroundnotifier.data
 
 
 import android.content.Context
+import androidx.core.content.edit
 
 class NotifierPrefs(context: Context) {
 
@@ -10,9 +11,9 @@ class NotifierPrefs(context: Context) {
 
     var isRunning: Boolean
         get() = prefs.getBoolean("is_running", false)
-        set(value) = prefs.edit().putBoolean("is_running", value).apply()
+        set(value) { prefs.edit { putBoolean("is_running", value) } }
 
     var count: Int
         get() = prefs.getInt("count", 0)
-        set(value) = prefs.edit().putInt("count", value).apply()
+        set(value) { prefs.edit { putInt("count", value) } }
 }

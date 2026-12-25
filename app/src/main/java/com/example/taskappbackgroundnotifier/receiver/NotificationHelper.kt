@@ -16,10 +16,10 @@ class NotificationHelper(private val context: Context) {
 
     init {
         manager.createNotificationChannel(
-            NotificationChannel("running", "Running status", NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel("running", "Running status", NotificationManager.IMPORTANCE_LOW),
         )
         manager.createNotificationChannel(
-            NotificationChannel("hello", "Messages", NotificationManager.IMPORTANCE_HIGH)
+            NotificationChannel("hello", "Messages", NotificationManager.IMPORTANCE_HIGH),
         )
     }
 
@@ -27,7 +27,7 @@ class NotificationHelper(private val context: Context) {
         val tap = PendingIntent.getActivity(
             context, 0,
             Intent(context, MainActivity::class.java),
-            PendingIntent.FLAG_IMMUTABLE
+            PendingIntent.FLAG_IMMUTABLE,
         )
         return NotificationCompat.Builder(context, channel)
             .setSmallIcon(android.R.drawable.ic_popup_reminder)

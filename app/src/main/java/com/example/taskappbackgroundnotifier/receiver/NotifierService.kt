@@ -32,15 +32,15 @@ class NotifierService : Service() {
         if (job == null) {
             wakeLock = getSystemService(PowerManager::class.java)
                 .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "notifier:lock")
-                .apply { acquire() }
+                .apply { acquire(10 * 60 * 1000L) } // 10 minutes timeout
 
             val prefs = NotifierPrefs(this)
             job = scope.launch {
-                delay(5_000)              // pehli 5 sec baad
+                delay(5000L)              // pehli 5 sec baad
                 while (isActive) {
                     prefs.count += 1      // count badhao
                     helper.showHello(prefs.count)
-                    delay(30_000)         // phir har 30 sec
+                    delay(30000L)         // phir har 30 sec
                 }
             }
         }

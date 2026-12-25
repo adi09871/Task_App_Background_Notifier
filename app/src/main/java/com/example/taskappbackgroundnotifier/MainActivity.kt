@@ -15,8 +15,8 @@ import com.example.taskappbackgroundnotifier.ui.theme.TaskAppBackgroundNotifierT
 
 class MainActivity : ComponentActivity() {
 
-    private var isRunning by mutableStateOf(false)
-    private var denied by mutableStateOf(false)
+    private var isRunning by mutableStateOf(value = false)
+    private var denied by mutableStateOf(value = false)
 
     private val permission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -31,6 +31,12 @@ class MainActivity : ComponentActivity() {
                 NotifierScreen(isRunning, denied) {
                     when {
                         isRunning -> stop()
+                        denied -> {
+                            val intent = Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                                putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName)
+                            }
+                            startActivity(intent)
+                        }
                         Build.VERSION.SDK_INT >= 33 ->
                             permission.launch(Manifest.permission.POST_NOTIFICATIONS)
                         else -> start()
